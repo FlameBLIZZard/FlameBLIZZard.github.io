@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditya Bhoite · Projects</title>
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Aditya Bhoite, Computer Engineering student in Pune building GenAI, LLM and ML projects, each with measured results.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-weight='800' font-size='20' text-anchor='middle' fill='%2322C55E'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Same tokens as the portfolio (FlameBLIZZard/portfolio, MASTER.md): paper, ink, one green; 3px ink blocks. */
+  :root { --paper:#FFFFFF; --ink:#0A0A0A; --ink-2:#5C5C5C; --soft:#E5E5E5; --well:#F4F4F4;
+          --green:#22C55E; --green-ink:#15803D; --green-wash:#DCFCE7; --ease:cubic-bezier(0.22,1,0.36,1);
+          --display:"Anek Devanagari","Noto Sans Devanagari",system-ui,sans-serif;
+          --sans:"IBM Plex Sans","Segoe UI",Roboto,system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); scroll-behavior: smooth; }
+  body { margin:0; font: 400 1.0625rem/1.6 var(--sans); color:var(--ink); background:var(--paper); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  ::selection { background: var(--green); color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--green-ink); outline-offset: 3px; }
+  a { color: inherit; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+  .bar { border-bottom: 3px solid var(--ink); position: sticky; top: 0; background: var(--paper); z-index: 5; }
+  .bar .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; height:60px; }
+  .me { font: 800 1.35rem/1 var(--display); text-decoration:none; font-variation-settings: 'wdth' 110; }
+  .nav { display:flex; gap:18px; font: 500 0.8125rem/1 var(--mono); text-transform: uppercase; }
+  .nav a { text-decoration:none; position:relative; }
+  .nav a::after { content:''; position:absolute; left:0; right:0; bottom:-4px; height:2px; background:var(--green);
+                  transform:scaleX(0); transform-origin:left; transition: transform 160ms var(--ease); }
+  .nav a:hover::after { transform:scaleX(1); }
+  @media (max-width: 560px) { .nav .hide-sm { display:none; } }
+
+  .tags { display:flex; flex-wrap:wrap; gap:10px; margin: 48px 0 0; }
+  .tag { display:inline-flex; align-items:center; gap:6px; border:2px solid var(--ink); padding:2px 8px;
+         font: 500 0.8125rem/1.3 var(--mono); text-transform:uppercase; background: var(--paper); color: var(--ink); }
+  .tag.green { background: var(--green); }
+  .tag.ink { background: var(--ink); color: var(--green); }
+  .dot { width:8px; height:8px; background: currentColor; display:inline-block; animation: blink 1.6s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .2; } }
+
+  h1 { font: 800 clamp(4rem, 15vw, 13rem)/0.82 var(--display); letter-spacing:-0.035em; margin: 28px 0 0;
+       font-variation-settings: 'wdth' 125; }
+  h1 .hl { display:inline-block; background: var(--green); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
+           padding: 0.08em 0.14em 0; transform: rotate(-2deg); transform-origin: left; }
+  .intro { display:grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: end; margin-top: 48px; }
+  @media (max-width: 900px) { .intro { grid-template-columns: 1fr; } }
+  .lede { font-size: 1.375rem; line-height: 1.45; margin: 0; max-width: 34ch; }
+  .lede mark { background: var(--green); color: var(--ink); padding: 0 4px; }
+
+  /* The portfolio's idea: a name as the bytes a model sees. */
+  .bytes { border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 16px; background: var(--paper); }
+  .bytes .row { display:flex; align-items:center; gap: 10px; margin: 6px 0; }
+  .bytes .word { font: 700 1.5rem/1 var(--display); min-width: 4.2em; }
+  .cells { display:flex; flex-wrap: wrap; gap: 3px; }
+  .cell { font: 500 0.6875rem/1 var(--mono); border: 1px solid var(--soft); padding: 5px 3px; min-width: 24px; text-align:center;
+          transition: background-color 160ms var(--ease); }
+  .cell:hover { background: var(--green-wash); }
+  .row.mr .cell { border-color: var(--ink); }
+  .bytes .count { font: 500 0.8125rem/1 var(--mono); margin-left: auto; white-space: nowrap; }
+  .bytes .cap { font: 400 0.9rem/1.45 var(--sans); color: var(--ink-2); margin: 12px 0 0; }
+
+  h2 { font: 800 clamp(2.4rem, 6vw, 4.5rem)/0.95 var(--display); letter-spacing: -0.02em; margin: 120px 0 8px; }
+  .sub { color: var(--ink-2); margin: 0 0 40px; max-width: 70ch; }
+
+  .grid { display:grid; grid-template-columns: repeat(2, 1fr); gap: 40px 36px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card { border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 22px 24px 24px; display:flex; flex-direction:column;
+          background: var(--paper); transition: transform 120ms var(--ease), box-shadow 120ms var(--ease); }
+  .card:nth-child(4n+1) { transform: rotate(-0.5deg); } .card:nth-child(4n+2) { transform: rotate(0.5deg); }
+  .card:nth-child(4n+3) { transform: rotate(0.4deg); } .card:nth-child(4n) { transform: rotate(-0.4deg); }
+  .card:hover { transform: translate(-3px,-3px) rotate(0deg); box-shadow: 11px 11px 0 var(--ink); }
+  .card.green { background: var(--green); }
+  .card.ink { background: var(--ink); color: var(--paper); box-shadow: 8px 8px 0 var(--green); }
+  .card.ink:hover { box-shadow: 11px 11px 0 var(--green); }
+  .card.ink .tag { border-color: var(--paper); }
+  .card.ink .tag.green { border-color: var(--green); }
+  .card.ink .big { color: var(--green); }
+  .card.ink .bbtn { background: var(--green); color: var(--ink); border-color: var(--green); box-shadow: 5px 5px 0 var(--paper); }
+  .head { display:flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .num { font: 500 0.8125rem/1.6 var(--mono); opacity: .7; }
+  .card h3 { font: 800 clamp(2.4rem, 4.6vw, 3.6rem)/0.9 var(--display); letter-spacing: -0.02em; margin: 18px 0 6px; }
+  .card .what { margin: 0 0 18px; max-width: 48ch; }
+  .big { font: 800 clamp(2.6rem, 5vw, 3.8rem)/1 var(--display); font-variant-numeric: tabular-nums; }
+  .bigcap { font-size: 0.95rem; margin: 4px 0 18px; opacity: .85; max-width: 46ch; }
+  .stack { font: 500 0.75rem/1.5 var(--mono); text-transform: uppercase; opacity: .75; margin: 0 0 18px; }
+  .links { display:flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
+  .bbtn { display:inline-flex; align-items:center; gap:8px; border:3px solid var(--ink); box-shadow:5px 5px 0 var(--ink);
+          background: var(--paper); color: var(--ink); padding: 9px 16px; text-decoration:none;
+          font: 500 0.8125rem/1 var(--mono); text-transform: uppercase;
+          transition: transform 120ms var(--ease), box-shadow 120ms var(--ease); }
+  .bbtn.dark { background: var(--ink); color: var(--green); }
+  .bbtn:hover { transform: translate(-3px,-3px); box-shadow: 8px 8px 0 var(--ink); }
+  .bbtn:active { transform: translate(4px,4px); box-shadow: 0 0 0 var(--ink); }
+  .pending { font: 500 0.75rem/1.5 var(--mono); text-transform: uppercase; opacity: .7; align-self: center; }
+
+  .rules { display:grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 3px solid var(--ink); }
+  @media (max-width: 860px) { .rules { grid-template-columns: 1fr; } }
+  .rule { padding: 22px; border-right: 3px solid var(--ink); }
+  .rule:last-child { border-right: 0; }
+  @media (max-width: 860px) { .rule { border-right: 0; border-bottom: 3px solid var(--ink); } .rule:last-child { border-bottom: 0; } }
+  .rule b { display:block; font: 800 1.6rem/1.05 var(--display); margin-bottom: 8px; }
+  .rule p { margin: 0; color: var(--ink-2); }
+
+  .contact { margin: 120px 0 0; background: var(--ink); color: var(--paper); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--green);
+             padding: 40px 28px; display:flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+  .contact p { font: 800 clamp(2rem, 4.5vw, 3.4rem)/0.95 var(--display); margin: 0; max-width: 18ch; }
+  .contact p span { color: var(--green); }
+  .contact .bbtn { background: var(--green); color: var(--ink); border-color: var(--green); box-shadow: 5px 5px 0 var(--paper); }
+  footer { margin: 48px 0 40px; display:flex; flex-wrap:wrap; justify-content:space-between; gap: 12px;
+           font: 500 0.8125rem/1.4 var(--mono); text-transform: uppercase; color: var(--ink-2); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="me" href="#top">Aditya Bhoite</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#work">Work</a>
+    <a class="hide-sm" href="#how">How I measure</a>
+    <a href="https://github.com/FlameBLIZZard">GitHub ↗</a>
+  </nav>
+</div></header>
+
+<main class="wrap" id="top">
+  <div class="tags">
+    <span class="tag green"><span class="dot"></span>Open to GenAI / LLM internships · summer 2027</span>
+    <span class="tag">Computer Engineering · SPPU, Pune</span>
+  </div>
+  <h1>Aditya<br><span class="hl">Bhoite</span></h1>
+
+  <div class="intro">
+    <p class="lede">I build ML and LLM projects end to end and measure them honestly: a baseline first, a test set
+      nothing was tuned on, and <mark>every number traceable to a file in the repo</mark>.</p>
+    <div class="bytes" aria-label="My name in UTF-8 bytes">
+      <div class="row"><span class="word" lang="en">Aditya</span><span class="cells" id="b-en"></span><span class="count" id="c-en"></span></div>
+      <div class="row mr"><span class="word" lang="mr">आदित्य</span><span class="cells" id="b-mr"></span><span class="count" id="c-mr"></span></div>
+      <p class="cap">Same name, three times the bytes in Marathi. That gap is why I built <a href="#tinygpt">TinyGPT-Marathi</a>.</p>
+    </div>
+  </div>
+
+  <h2 id="work">Work</h2>
+  <p class="sub">Six projects, each in its own repo. The finished ones carry a number I measured; the live ones you can try right now.</p>
+
+  <div class="grid">
+    <article class="card green" id="leaflens">
+      <div class="head"><span class="tag ink"><span class="dot"></span>Live demo</span><span class="num">01 / 06</span></div>
+      <h3>LeafLens</h3>
+      <p class="what">Crop-disease detection that works on real field photos, not just lab shots, and says "not sure" when it is.</p>
+      <div class="big">26% → 70%</div>
+      <p class="bigcap">accuracy on held-out field photos; the model runs in your browser (4.9 MB INT8 version: 3.4 ms on a CPU).</p>
+      <p class="stack">PyTorch · timm · Grad-CAM · ONNX</p>
+      <div class="links"><a class="bbtn dark" href="https://flameblizzard.github.io/leaflens/">Try it ↗</a><a class="bbtn" href="https://github.com/FlameBLIZZard/leaflens">Code ↗</a></div>
+    </article>
+
+    <article class="card" id="airsense">
+      <div class="head"><span class="tag green"><span class="dot"></span>Live · updated daily</span><span class="num">02 / 06</span></div>
+      <h3>AirSense Pune</h3>
+      <p class="what">Next-day PM2.5 forecasting for Pune as a monitored service: collects, checks, forecasts and scores itself every morning.</p>
+      <div class="big">15% lower error</div>
+      <p class="bigcap">than "tomorrow = today" on 223 held-out days (95% interval 8% to 23%), with a drift alert on live error.</p>
+      <p class="stack">LightGBM · MLflow · GitHub Actions</p>
+      <div class="links"><a class="bbtn dark" href="https://flameblizzard.github.io/airsense-pune/">Dashboard ↗</a><a class="bbtn" href="https://github.com/FlameBLIZZard/airsense-pune">Code ↗</a></div>
+    </article>
+
+    <article class="card ink" id="sqlsathi">
+      <div class="head"><span class="tag green">Done · model public</span><span class="num">03 / 06</span></div>
+      <h3>SQL-Sathi</h3>
+      <p class="what">A 1.5B open LLM fine-tuned with LoRA to turn English questions into SQL, on one consumer AMD GPU.</p>
+      <div class="big">52.0% → 68.6%</div>
+      <p class="bigcap">execution accuracy on Spider dev: 1,034 questions over 20 databases it never saw in training.</p>
+      <p class="stack">Transformers · PEFT · TRL · SQLite</p>
+      <div class="links"><a class="bbtn" href="https://huggingface.co/AdityaBhoite/sql-sathi-qwen2.5-1.5b-lora">Model ↗</a><a class="bbtn" href="https://github.com/FlameBLIZZard/sql-sathi">Code ↗</a></div>
+    </article>
+
+    <article class="card" id="tinygpt">
+      <div class="head"><span class="tag">Done</span><span class="num">04 / 06</span></div>
+      <h3>TinyGPT-Marathi</h3>
+      <p class="what">A GPT and a byte-level BPE tokenizer written from scratch, trained on 229 MB of Marathi Wikipedia in 13 minutes.</p>
+      <div class="big">84% fewer tokens</div>
+      <p class="bigcap">for Marathi than GPT-2's tokenizer (36% fewer than GPT-4o's); 10.6M parameters, validation loss 3.21.</p>
+      <p class="stack">PyTorch · byte-level BPE · ROCm</p>
+      <div class="links"><a class="bbtn dark" href="https://github.com/FlameBLIZZard/tinygpt-marathi/blob/main/blog/tokenization-cost.md">Write-up ↗</a><a class="bbtn" href="https://github.com/FlameBLIZZard/tinygpt-marathi">Code ↗</a></div>
+    </article>
+
+    <article class="card green" id="q">
+      <div class="head"><span class="tag ink"><span class="dot"></span>Building now</span><span class="num">05 / 06</span></div>
+      <h3>Q</h3>
+      <p class="what">A local-first AI assistant for the terminal: chat, questions about files, and an agent that asks before it runs a command.</p>
+      <div class="big">Coming</div>
+      <p class="bigcap">Next: <code>q sql</code> with SQL-Sathi, local image generation, and a speed vs accuracy benchmark across quantization levels.</p>
+      <p class="stack">Python · Typer · Ollama · Diffusers</p>
+      <div class="links"><a class="bbtn" href="https://github.com/FlameBLIZZard/Q">Code ↗</a></div>
+    </article>
+
+    <article class="card" id="paperpilot">
+      <div class="head"><span class="tag">Up next</span><span class="num">06 / 06</span></div>
+      <h3>PaperPilot</h3>
+      <p class="what">A RAG study assistant for SPPU students that answers only from the syllabus, notes and past papers, and cites the page.</p>
+      <div class="big">Planned</div>
+      <p class="bigcap">Will measure retrieval recall@5 with and without reranking on 100 hand-labelled questions.</p>
+      <p class="stack">BM25 · ChromaDB · FastAPI</p>
+      <div class="links"><span class="pending">No link until it works</span></div>
+    </article>
+  </div>
+
+  <h2 id="how">How I measure</h2>
+  <p class="sub">The same three rules in every project, so a number on my resume means what it says.</p>
+  <div class="rules">
+    <div class="rule"><b>Baseline first</b><p>Persistence for forecasting, the base model for fine-tuning, a lab-only model for field photos. A gain only counts against something real.</p></div>
+    <div class="rule"><b>Test on what wasn't tuned</b><p>Held-out months, unseen databases, photos of different leaves. Settings are chosen on a separate validation set.</p></div>
+    <div class="rule"><b>Report what didn't work</b><p>Few-shot prompting made the base model worse; INT8 wasn't faster; one model lost to persistence in August. It's all in the READMEs.</p></div>
+  </div>
+
+  <section class="contact" aria-label="Contact">
+    <p>Building something with LLMs? <span>Let's talk.</span></p>
+    <a class="bbtn" href="mailto:bhoiteadityagirish@gmail.com">Email me ↗</a>
+  </section>
+
+  <footer>
+    <span>Aditya Bhoite · Pune</span>
+    <span>Updated <span id="updated">December 2026</span> · <a href="https://github.com/FlameBLIZZard">github.com/FlameBLIZZard</a></span>
+  </footer>
+</main>
+
+<script>
+  // Byte cells computed live, like the portfolio's hero.
+  for (const [word, id] of [["Aditya", "en"], ["आदित्य", "mr"]]) {
+    const bytes = new TextEncoder().encode(word);
+    document.getElementById("b-" + id).innerHTML =
+      Array.from(bytes, (b) => `<span class="cell">${b.toString(16).toUpperCase().padStart(2, "0")}</span>`).join("");
+    document.getElementById("c-" + id).textContent = `${bytes.length} bytes`;
+  }
+</script>
+</body>
+</html>
